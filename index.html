@@ -1,0 +1,2091 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoLux - Mundo dos Carros</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0d0d0d;
+      color: #fff;
+    }
+
+    /* =========================
+       MENU
+    ========================= */
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.9);
+      border-bottom: 1px solid #222;
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: auto;
+      padding: 18px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      color: #e60000;
+    }
+
+    .logo span {
+      color: #fff;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #e60000;
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 20px 50px;
+
+      background:
+        linear-gradient(
+          rgba(0, 0, 0, 0.65),
+          rgba(0, 0, 0, 0.8)
+        ),
+        url("https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=1600&auto=format&fit=crop")
+        center/cover;
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    .hero h1 {
+      font-size: 64px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 span {
+      color: #e60000;
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: #ddd;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 30px;
+      background: #e60000;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #ff1a1a;
+      transform: scale(1.05);
+    }
+
+    /* =========================
+       SEÇÕES
+    ========================= */
+
+    section {
+      padding: 80px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title h2 {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    .section-title span {
+      color: #e60000;
+    }
+
+    .section-title p {
+      color: #aaa;
+    }
+
+    /* =========================
+       CARDS
+    ========================= */
+
+    .cards-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .card {
+      background: #181818;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #292929;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: #e60000;
+      box-shadow: 0 10px 30px rgba(230, 0, 0, 0.2);
+    }
+
+    .card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card h3 {
+      font-size: 24px;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .card p {
+      color: #aaa;
+      line-height: 1.6;
+    }
+
+    /* =========================
+       HISTÓRIA
+    ========================= */
+
+    #historia {
+      background: #111;
+    }
+
+    .historia-container {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .historia-item {
+      margin: 20px 0;
+      padding: 25px;
+      background: #181818;
+      border-left: 4px solid #e60000;
+      border-radius: 5px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .historia-item h3 {
+      color: #fff;
+      margin-bottom: 10px;
+      font-size: 23px;
+    }
+
+    .historia-item p {
+      color: #aaa;
+      line-height: 1.7;
+    }
+
+    /* =========================
+       SOBRE
+    ========================= */
+
+    .sobre {
+      max-width: 900px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .sobre p {
+      color: #aaa;
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+      background: #050505;
+      text-align: center;
+      padding: 30px 20px;
+      border-top: 1px solid #222;
+    }
+
+    footer p {
+      color: #777;
+    }
+
+    footer span {
+      color: #e60000;
+    }
+
+    /* =========================
+       RESPONSIVIDADE
+    ========================= */
+
+    @media (max-width: 900px) {
+
+      .cards-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero h1 {
+        font-size: 48px;
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      .hero p {
+        font-size: 17px;
+      }
+
+      .cards-container {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title h2 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MENU -->
+  <header>
+    <nav>
+      <div class="logo">
+        Auto<span>Lux</span>
+      </div>
+
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#carros">Carros</a></li>
+        <li><a href="#historia">História</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <!-- INÍCIO -->
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+
+      <h1>
+        O mundo dos <span>carros</span>
+      </h1>
+
+      <p>
+        Descubra os carros mais incríveis do mundo,
+        suas histórias, tecnologias, desempenho e design.
+      </p>
+
+      <a href="#carros" class="btn">
+        Explorar carros
+      </a>
+
+    </div>
+  </section>
+
+
+  <!-- CARROS -->
+  <section id="carros">
+
+    <div class="section-title">
+      <h2>Carros em <span>destaque</span></h2>
+      <p>Conheça algumas das marcas mais famosas do mundo.</p>
+    </div>
+
+    <div class="cards-container">
+
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?w=800&auto=format&fit=crop"
+          alt="Bugatti">
+        <div class="card-content">
+          <h3>Bugatti</h3>
+          <p>
+            Velocidade extrema, luxo e engenharia
+            automotiva de altíssimo nível.
+          </p>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1621135802920-133df287f89c?w=800&auto=format&fit=crop"
+          alt="McLaren">
+        <div class="card-content">
+          <h3>McLaren</h3>
+          <p>
+            Tecnologia das pistas de corrida
+            transformada em carros de rua.
+          </p>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=800&auto=format&fit=crop"
+          alt="Aston Martin">
+        <div class="card-content">
+          <h3>Aston Martin</h3>
+          <p>
+            Elegância britânica combinada com
+            desempenho e sofisticação.
+          </p>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=800&auto=format&fit=crop"
+          alt="Ferrari">
+        <div class="card-content">
+          <h3>Ferrari</h3>
+          <p>
+            Tradição italiana, potência e um dos
+            designs mais reconhecidos do planeta.
+          </p>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=800&auto=format&fit=crop"
+          alt="Lamborghini">
+        <div class="card-content">
+          <h3>Lamborghini</h3>
+          <p>
+            Design agressivo e motores capazes
+            de entregar desempenho impressionante.
+          </p>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=800&auto=format&fit=crop"
+          alt="Porsche">
+        <div class="card-content">
+          <h3>Porsche</h3>
+          <p>
+            Engenharia alemã, esportividade e
+            o lendário Porsche 911.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- HISTÓRIA -->
+  <section id="historia">
+
+    <div class="section-title">
+      <h2>História das <span>marcas</span></h2>
+      <p>Grandes marcas possuem grandes histórias.</p>
+    </div>
+
+    <div class="historia-container">
+
+      <article class="historia-item">
+        <h3>Bugatti</h3>
+        <p>
+          Fundada em 1909 por Ettore Bugatti na França,
+          a marca ficou conhecida por criar alguns dos
+          carros mais rápidos e exclusivos do mundo.
+        </p>
+      </article>
+
+      <article class="historia-item">
+        <h3>McLaren</h3>
+        <p>
+          Criada em 1963 por Bruce McLaren, a empresa
+          ganhou destaque nas competições automobilísticas
+          antes de produzir superesportivos de rua.
+        </p>
+      </article>
+
+      <article class="historia-item">
+        <h3>Aston Martin</h3>
+        <p>
+          Fundada em 1913 na Inglaterra, a Aston Martin
+          tornou-se um dos maiores símbolos do luxo
+          automotivo britânico.
+        </p>
+      </article>
+
+      <article class="historia-item">
+        <h3>Ferrari</h3>
+        <p>
+          Fundada por Enzo Ferrari, a marca italiana
+          construiu sua reputação nas pistas e se tornou
+          uma referência mundial em carros esportivos.
+        </p>
+      </article>
+
+      <article class="historia-item">
+        <h3>Lamborghini</h3>
+        <p>
+          Criada em 1963 por Ferruccio Lamborghini,
+          a marca ficou conhecida por seus designs
+          ousados e motores de alta performance.
+        </p>
+      </article>
+
+      <article class="historia-item">
+        <h3>Porsche</h3>
+        <p>
+          Fundada em 1931 em Stuttgart, Alemanha,
+          a Porsche tornou-se mundialmente famosa pela
+          precisão de sua engenharia e pelo icônico 911.
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+
+  <!-- SOBRE -->
+  <section id="sobre">
+
+    <div class="sobre">
+
+      <div class="section-title">
+        <h2>Sobre o <span>AutoLux</span></h2>
+      </div>
+
+      <p>
+        O AutoLux foi criado para reunir informações sobre
+        algumas das máquinas mais impressionantes do mundo.
+        Aqui você encontra história, design, tecnologia,
+        desempenho e curiosidades sobre grandes marcas
+        automobilísticas.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- RODAPÉ -->
+  <footer>
+    <p>
+      © 2026 <span>AutoLux</span> —
+      Mundo dos Carros
+    </p>
+  </footer>
+
+</body>
+</html>
+```
+<style class="css">````css
+/* =========================
+   RESET
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0d0d0d;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* =========================
+   MENU
+========================= */
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+
+  background: rgba(0, 0, 0, 0.92);
+  border-bottom: 1px solid #222;
+}
+
+nav {
+  max-width: 1200px;
+  margin: auto;
+  padding: 18px 25px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: bold;
+  color: #e60000;
+}
+
+.logo span {
+  color: #fff;
+}
+
+nav ul {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+nav ul li a:hover {
+  color: #e60000;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  padding: 100px 20px 50px;
+
+  background:
+    linear-gradient(
+      rgba(0, 0, 0, 0.65),
+      rgba(0, 0, 0, 0.85)
+    ),
+    url("https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=1600&auto=format&fit=crop")
+    center / cover no-repeat;
+}
+
+.hero-content {
+  max-width: 850px;
+}
+
+.hero h1 {
+  font-size: 64px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: #e60000;
+}
+
+.hero p {
+  color: #ddd;
+  font-size: 20px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+
+/* =========================
+   BOTÃO
+========================= */
+
+.btn {
+  display: inline-block;
+
+  padding: 14px 32px;
+
+  background: #e60000;
+  color: #fff;
+
+  text-decoration: none;
+  font-weight: bold;
+
+  border-radius: 5px;
+
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #ff1a1a;
+  transform: scale(1.05);
+}
+
+
+/* =========================
+   SEÇÕES
+========================= */
+
+section {
+  padding: 80px 20px;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-title h2 {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.section-title span {
+  color: #e60000;
+}
+
+.section-title p {
+  color: #999;
+}
+
+
+/* =========================
+   CARDS```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoLux - Mundo dos Carros</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0d0d0d;
+      color: #fff;
+    }
+
+    /* =========================
+       MENU
+    ========================= */
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.9);
+      border-bottom: 1px solid #222;
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: auto;
+      padding: 18px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      color: #e60000;
+    }
+
+    .logo span {
+      color: #fff;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #e60000;
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 20px 50px;
+
+      background:
+        linear-gradient(
+          rgba(0, 0, 0, 0.65),
+          rgba(0, 0, 0, 0.8)
+        ),
+        url("https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=1600&auto=format&fit=crop")
+        center/cover;
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    .hero h1 {
+      font-size: 64px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 span {
+      color: #e60000;
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: #ddd;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 30px;
+      background: #e60000;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #ff1a1a;
+      transform: scale(1.05);
+    }
+
+    /* =========================
+       SEÇÕES
+    ========================= */
+
+    section {
+      padding: 80px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title h2 {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    .section-title span {
+      color: #e60000;
+    }
+
+    .section-title p {
+      color: #aaa;
+    }
+
+    /* =========================
+       CARDS
+    ========================= */
+
+    .cards-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .card {
+      background: #181818;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #292929;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: #e60000;
+      box-shadow: 0 10px 30px rgba(230, 0, 0, 0.2);
+    }
+
+    .card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card h3 {
+      font-size: 24px;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .card p {
+      color: #aaa;
+      line-height: 1.6;
+    }
+
+    /* =========================
+       HISTÓRIA
+    ========================= */
+
+    #historia {
+      background: #111;
+    }
+
+    .historia-container {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .historia-item {
+      margin: 20px 0;
+      padding: 25px;
+      background: #181818;
+      border-left: 4px solid #e60000;
+      border-radius: 5px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .historia-item h3 {
+      color: #fff;
+      margin-bottom: 10px;
+      font-size: 23px;
+    }
+
+    .historia-item p {
+      color: #aaa;
+      line-height: 1.7;
+    }
+
+    /* =========================
+       SOBRE
+    ========================= */
+
+    .sobre {
+      max-width: 900px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .sobre p {
+      color: #aaa;
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+      background: #050505;
+      text-align: center;
+      padding: 30px 20px;
+      border-top: 1px solid #222;
+    }
+
+    footer p {
+      color: #777;
+    }
+
+    footer span {
+      color: #e60000;
+    }
+
+    /* =========================
+       RESPONSIVIDADE
+    ========================= */
+
+    @media (max-width: 900px) {
+
+      .cards-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero h1 {
+        font-size: 48px;
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      .hero p {
+        font-size: 17px;
+      }
+
+      .cards-container {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title h2 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MENU -->
+  <header>
+    <nav>
+      <div class="logo">
+        Auto<span>Lux</span>
+      </div>
+
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#carros">Carros</a></li>
+        <li><a href="#historia">História</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <!-- INÍCIO -->
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+
+      <h1>
+        O mundo dos <span>carros</span>
+      </h1>
+
+      <p>
+        Descubra os carros mais incríveis do mundo,
+        suas histórias, tecnologias, desempenho e design.
+      </p>
+
+      <a href="#carros" class="btn">
+        Explorar carros
+      </a>
+
+    </div>
+  </section>
+
+
+  <!-- CARROS -->
+  <section id="carros">
+
+    <div class="section-title">
+      <h2>Carros em <span>destaque</span></h2>
+      <p>Conheça algumas das marcas mais famosas do mundo.</p>
+    </div>
+
+    <div class="cards-container">
+
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?w=800&auto=format&fit=crop"
+          alt="Bugatti">
+        <div class="card-content">
+          <h3>Bugatti</h3>
+          <p>
+            Velocidade extrema, luxo e engenharia
+            automotiva de altíssimo nível.
+          </p>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1621135802920-133df287f89c?w=800&auto=format&fit=crop"
+          alt="McLaren">
+        <div class="card-content">
+          <h3>McLaren</h3>
+          <p>
+            Tecnologia das pistas de corrida
+            transformada em carros de rua.
+          </p>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=800&auto=format&fit=crop"
+          alt="Aston Martin">
+        <div class="card-content">
+          <h3>Aston Martin</h3>
+          <p>
+            Elegância britânica combinada com
+            desempenho e sofisticação.
+          </p>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=800&auto=format&fit=crop"
+          alt="Ferrari">
+        <div class="card-content">
+          <h3>Ferrari</h3>
+          <p>
+            Tradição italiana, potência e um dos
+            designs mais reconhecidos do planeta.
+          </p>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=800&auto=format&fit=crop"
+          alt="Lamborghini">
+        <div class="card-content">
+          <h3>Lamborghini</h3>
+          <p>
+            Design agressivo e motores capazes
+            de entregar desempenho impressionante.
+          </p>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=800&auto=format&fit=crop"
+          alt="Porsche">
+        <div class="card-content">
+          <h3>Porsche</h3>
+          <p>
+            Engenharia alemã, esportividade e
+            o lendário Porsche 911.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- HISTÓRIA -->
+  <section id="historia">
+
+    <div class="section-title">
+      <h2>História das <span>marcas</span></h2>
+      <p>Grandes marcas possuem grandes histórias.</p>
+    </div>
+
+    <div class="historia-container">
+
+      <article class="historia-item">
+        <h3>Bugatti</h3>
+        <p>
+          Fundada em 1909 por Ettore Bugatti na França,
+          a marca ficou conhecida por criar alguns dos
+          carros mais rápidos e exclusivos do mundo.
+        </p>
+      </article>
+
+      <article class="historia-item">
+        <h3>McLaren</h3>
+        <p>
+          Criada em 1963 por Bruce McLaren, a empresa
+          ganhou destaque nas competições automobilísticas
+          antes de produzir superesportivos de rua.
+        </p>
+      </article>
+
+      <article class="historia-item">
+        <h3>Aston Martin</h3>
+        <p>
+          Fundada em 1913 na Inglaterra, a Aston Martin
+          tornou-se um dos maiores símbolos do luxo
+          automotivo britânico.
+        </p>
+      </article>
+
+      <article class="historia-item">
+        <h3>Ferrari</h3>
+        <p>
+          Fundada por Enzo Ferrari, a marca italiana
+          construiu sua reputação nas pistas e se tornou
+          uma referência mundial em carros esportivos.
+        </p>
+      </article>
+
+      <article class="historia-item">
+        <h3>Lamborghini</h3>
+        <p>
+          Criada em 1963 por Ferruccio Lamborghini,
+          a marca ficou conhecida por seus designs
+          ousados e motores de alta performance.
+        </p>
+      </article>
+
+      <article class="historia-item">
+        <h3>Porsche</h3>
+        <p>
+          Fundada em 1931 em Stuttgart, Alemanha,
+          a Porsche tornou-se mundialmente famosa pela
+          precisão de sua engenharia e pelo icônico 911.
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+
+  <!-- SOBRE -->
+  <section id="sobre">
+
+    <div class="sobre">
+
+      <div class="section-title">
+        <h2>Sobre o <span>AutoLux</span></h2>
+      </div>
+
+      <p>
+        O AutoLux foi criado para reunir informações sobre
+        algumas das máquinas mais impressionantes do mundo.
+        Aqui você encontra história, design, tecnologia,
+        desempenho e curiosidades sobre grandes marcas
+        automobilísticas.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- RODAPÉ -->
+  <footer>
+    <p>
+      © 2026 <span>AutoLux</span> —
+      Mundo dos Carros
+    </p>
+  </footer>
+
+</body>
+</html>
+```
+
+========================= */
+
+.cards-container {
+  width: 100%;
+  max-width: 1200px;
+
+  margin: auto;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 25px;
+}
+
+.card {
+  background: #181818;
+
+  border-radius: 10px;
+  overflow: hidden;
+
+  border: 1px solid #292929;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+
+  border-color: #e60000;
+
+  box-shadow:```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoLux - Mundo dos Carros</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0d0d0d;
+      color: #fff;
+    }
+
+    /* =========================
+       MENU
+    ========================= */
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.9);
+      border-bottom: 1px solid #222;
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: auto;
+      padding: 18px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      color: #e60000;
+    }
+
+    .logo span {
+      color: #fff;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #e60000;
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 20px 50px;
+
+      background:
+        linear-gradient(
+          rgba(0, 0, 0, 0.65),
+          rgba(0, 0, 0, 0.8)
+        ),
+        url("https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=1600&auto=format&fit=crop")
+        center/cover;
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    .hero h1 {
+      font-size: 64px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 span {
+      color: #e60000;
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: #ddd;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 30px;
+      background: #e60000;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #ff1a1a;
+      transform: scale(1.05);
+    }
+
+    /* =========================
+       SEÇÕES
+    ========================= */
+
+    section {
+      padding: 80px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title h2 {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    .section-title span {
+      color: #e60000;
+    }
+
+    .section-title p {
+      color: #aaa;
+    }
+
+    /* =========================
+       CARDS
+    ========================= */
+
+    .cards-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .card {
+      background: #181818;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #292929;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: #e60000;
+      box-shadow: 0 10px 30px rgba(230, 0, 0, 0.2);
+    }
+
+    .card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card h3 {
+      font-size: 24px;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .card p {
+      color: #aaa;
+      line-height: 1.6;
+    }
+
+    /* =========================
+       HISTÓRIA
+    ========================= */
+
+    #historia {
+      background: #111;
+    }
+
+    .historia-container {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .historia-item {
+      margin: 20px 0;
+      padding: 25px;
+      background: #181818;
+      border-left: 4px solid #e60000;
+      border-radius: 5px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .historia-item h3 {
+      color: #fff;
+      margin-bottom: 10px;
+      font-size: 23px;
+    }
+
+    .historia-item p {
+      color: #aaa;
+      line-height: 1.7;
+    }
+
+    /* =========================
+       SOBRE
+    ========================= */
+
+    .sobre {
+      max-width: 900px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .sobre p {
+      color: #aaa;
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+      background: #050505;
+      text-align: center;
+      padding: 30px 20px;
+      border-top: 1px solid #222;
+    }
+
+    footer p {
+      color: #777;
+    }
+
+    footer span {
+      color: #e60000;
+    }
+
+    /* =========================
+       RESPONSIVIDADE
+    ========================= */
+
+    @media (max-width: 900px) {
+
+      .cards-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero h1 {
+        font-size: 48px;
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      .hero p {
+        font-size: 17px;
+      }
+
+      .cards-container {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title h2 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MENU -->
+  <header>
+    <nav>
+      <div class="logo">
+        Auto<span>Lux</span>
+      </div>
+
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#carros">Carros</a></li>
+        <li><a href="#historia">História</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <!-- INÍCIO -->
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+
+      <h1>
+        O mundo dos <span>carros</span>
+      </h1>
+
+      <p>
+        Descubra os carros mais incríveis do mundo,
+        suas histórias, tecnologias, desempenho e design.
+      </p>
+
+      <a href="#carros" class="btn">
+        Explorar carros
+      </a>
+
+    </div>
+  </section>
+
+
+  <!-- CARROS -->
+  <section id="carros">
+
+    <div class="section-title">
+      <h2>Carros em <span>destaque</span></h2>
+      <p>Conheça algumas das marcas mais famosas do mundo.</p>
+    </div>
+
+    <div class="cards-container">
+
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?w=800&auto=format&fit=crop"
+          alt="Bugatti">
+        <div class="card-content">
+          <h3>Bugatti</h3>
+          <p>
+            Velocidade extrema, luxo e engenharia
+            automotiva de altíssimo nível.
+          </p>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1621135802920-133df287f89c?w=800&auto=format&fit=crop"
+          alt="McLaren">
+        <div class="card-content">
+          <h3>McLaren</h3>
+          <p>
+            Tecnologia das pistas de corrida
+            transformada em carros de rua.
+          </p>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=800&auto=format&fit=crop"
+          alt="Aston Martin">
+        <div class="card-content">
+          <h3>Aston Martin</h3>
+          <p>
+            Elegância britânica combinada com
+            desempenho e sofisticação.
+          </p>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=800&auto=format&fit=crop"
+          alt="Ferrari">
+        <div class="card-content">
+          <h3>Ferrari</h3>
+          <p>
+            Tradição italiana, potência e um dos
+            designs mais reconhecidos do planeta.
+          </p>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=800&auto=format&fit=crop"
+          alt="Lamborghini">
+        <div class="card-content">
+          <h3>Lamborghini</h3>
+          <p>
+            Design agressivo e motores capazes
+            de entregar desempenho impressionante.
+          </p>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <img
+          src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=800&auto=format&fit=crop"
+          alt="Porsche">
+        <div class="card-content">
+          <h3>Porsche</h3>
+          <p>
+            Engenharia alemã, esportividade e
+            o lendário Porsche 911.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- HISTÓRIA -->
+  <section id="historia">
+
+    <div class="section-title">
+      <h2>História das <span>marcas</span></h2>
+      <p>Grandes marcas possuem grandes histórias.</p>
+    </div>
+
+    <div class="historia-container">
+
+      <article class="historia-item">
+        <h3>Bugatti</h3>
+        <p>
+          Fundada em 1909 por Ettore Bugatti na França,
+          a marca ficou conhecida por criar alguns dos
+          carros mais rápidos e exclusivos do mundo.
+        </p>
+      </article>
+
+      <article class="historia-item">
+        <h3>McLaren</h3>
+        <p>
+          Criada em 1963 por Bruce McLaren, a empresa
+          ganhou destaque nas competições automobilísticas
+          antes de produzir superesportivos de rua.
+        </p>
+      </article>
+
+      <article class="historia-item">
+        <h3>Aston Martin</h3>
+        <p>
+          Fundada em 1913 na Inglaterra, a Aston Martin
+          tornou-se um dos maiores símbolos do luxo
+          automotivo britânico.
+        </p>
+      </article>
+
+      <article class="historia-item">
+        <h3>Ferrari</h3>
+        <p>
+          Fundada por Enzo Ferrari, a marca italiana
+          construiu sua reputação nas pistas e se tornou
+          uma referência mundial em carros esportivos.
+        </p>
+      </article>
+
+      <article class="historia-item">
+        <h3>Lamborghini</h3>
+        <p>
+          Criada em 1963 por Ferruccio Lamborghini,
+          a marca ficou conhecida por seus designs
+          ousados e motores de alta performance.
+        </p>
+      </article>
+
+      <article class="historia-item">
+        <h3>Porsche</h3>
+        <p>
+          Fundada em 1931 em Stuttgart, Alemanha,
+          a Porsche tornou-se mundialmente famosa pela
+          precisão de sua engenharia e pelo icônico 911.
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+
+  <!-- SOBRE -->
+  <section id="sobre">
+
+    <div class="sobre">
+
+      <div class="section-title">
+        <h2>Sobre o <span>AutoLux</span></h2>
+      </div>
+
+      <p>
+        O AutoLux foi criado para reunir informações sobre
+        algumas das máquinas mais impressionantes do mundo.
+        Aqui você encontra história, design, tecnologia,
+        desempenho e curiosidades sobre grandes marcas
+        automobilísticas.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- RODAPÉ -->
+  <footer>
+    <p>
+      © 2026 <span>AutoLux</span> —
+      Mundo dos Carros
+    </p>
+  </footer>
+
+</body>
+</html>
+```
+
+    0 10px 30px rgba(230, 0, 0, 0.25);
+}
+
+.card img {
+  width: 100%;
+  height: 230px;
+
+  display: block;
+
+  object-fit: cover;
+
+  transition: transform 0.4s ease;
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+.card-content {
+  padding: 20px;
+}
+
+.card h3 {
+  color: #fff;
+  font-size: 24px;
+
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #aaa;
+  line-height: 1.6;
+}
+
+
+/* =========================
+   HISTÓRIA
+========================= */
+
+#historia {
+  background: #111;
+}
+
+.historia-container {
+  max-width: 900px;
+  margin: auto;
+}
+
+.historia-item {
+  margin: 20px 0;
+  padding: 25px;
+
+  background: #181818;
+
+  border-left: 4px solid #e60000;
+  border-radius: 5px;
+
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+
+  transition: 0.3s;
+}
+
+.historia-item:hover {
+  transform: translateX(5px);
+  background: #1d1d1d;
+}
+
+.historia-item h3 {
+  color: #fff;
+  font-size: 23px;
+
+  margin-bottom: 10px;
+}
+
+.historia-item p {
+  color: #aaa;
+  line-height: 1.7;
+}
+
+
+/* =========================
+   SOBRE
+========================= */
+
+.sobre {
+  max-width: 900px;
+  margin: auto;
+
+  text-align: center;
+}
+
+.sobre p {
+  color: #aaa;
+
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+  background: #050505;
+
+  text-align: center;
+
+  padding: 30px 20px;
+
+  border-top: 1px solid #222;
+}
+
+footer p {
+  color: #777;
+}
+
+footer span {
+  color: #e60000;
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 900px) {
+
+  .cards-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero h1 {
+    font-size: 48px;
+  }
+}
+
+
+/* =========================
+   CELULAR
+========================= */
+
+@media (max-width: 600px) {
+
+  header {
+    position: relative;
+  }
+
+  nav {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav ul {
+    gap: 15px;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+  }
+
+  .hero {
+    min-height: 90vh;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+  }
+
+  .hero p {
+    font-size: 17px;
+  }
+
+  .cards-container {
+    grid-template-columns: 1fr;
+  }
+
+  .card img {
+    height: 240px;
+  }
+
+  .section-title h2 {
+    font-size: 30px;
+  }
+
+  .historia-item {
+    padding: 18px;
+  }
+
+  .historia-item h3 {
+    font-size: 20px;
+  }
+
+  .sobre p {
+    font-size: 16px;
+  }
+}
+````
+</style>
